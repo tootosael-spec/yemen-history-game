@@ -1,4 +1,4 @@
-const CACHE = "yemen-history-game-pwa-v2";
+const CACHE = "yemen-history-game-pwa-v3";
 const CORE = ["./", "./index.html", "./manifest.json", "./icons/icon.svg"];
 const DATA_URL = "https://raw.githubusercontent.com/tootosael-spec/yemen-history-game/main/data/cards.json";
 
