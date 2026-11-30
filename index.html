@@ -53,6 +53,68 @@ footer,#feedStatus,.top{display:none!important}#game .game-panel{justify-content
 @media(max-height:560px){.hero{gap:6px;padding:8px}.hero-art{font-size:34px}.lead{font-size:12px}.founder-mark{display:none}.artbox{height:32px}.question{font-size:13px}.answer{min-height:32px;font-size:12px;padding:4px 7px}}
 @media(min-width:560px){.shell{padding-top:20px;padding-bottom:20px}.hero{padding:30px}}
 
+
+/* هوية بصرية موسوعية للبطاقات التاريخية */
+#game .game-panel{
+  background:
+    radial-gradient(ellipse at 50% 0%,#fffdf6 0%,#fffaf0 58%,#f5ead7 100%);
+  border:1px solid #c9ad7d;
+  border-radius:22px;
+  box-shadow:0 12px 30px #3b2b171c,inset 0 0 0 3px #fffdf6;
+  padding:clamp(10px,2vh,16px);
+}
+#game .game-panel:before{inset:6px;border:1px solid #d9c39d;border-radius:16px}
+#game .qhead{position:relative;z-index:1;margin-bottom:7px}
+#game .eyebrow{
+  background:#e9dfc9;color:#75552b;border:1px solid #d5c29d;
+  border-radius:999px;padding:5px 11px;letter-spacing:.1px;
+}
+#game .qnum{color:#8c6a35;font-weight:900}
+#game .artbox{
+  border:1px solid #b7955d;border-radius:17px;
+  background:
+    radial-gradient(circle at 50% 45%,#527b68 0%,#244b3e 48%,#142f29 100%);
+  box-shadow:inset 0 0 0 4px #ffffff12,0 5px 12px #18372f22;
+}
+#game .artbox:before,#game .artbox:after{
+  border-color:#e9d19a66;border-radius:12px;transform:rotate(45deg);
+}
+#game .artemoji{
+  filter:drop-shadow(0 4px 3px #071c17aa);
+  transform:translateY(-1px);
+}
+#game .question{
+  color:#203d32;font-weight:900;letter-spacing:0;
+  text-align:right;padding:2px 4px;
+  border-right:3px solid #b18135;padding-right:10px;
+}
+#game .game-panel .answer{
+  position:relative;border:1px solid #d8c7a7;border-radius:13px;
+  background:linear-gradient(110deg,#fffefa,#f8f1e5);
+  box-shadow:0 2px 0 #e4d6bc;
+  font-weight:750;color:#254337;
+  transition:background-color .15s,border-color .15s;
+}
+#game .game-panel .answer:disabled{opacity:1}
+#game .game-panel .answer.correct{
+  background:linear-gradient(110deg,#e6f2e7,#d5e9d9);
+  border:2px solid #47845b;color:#205d39;box-shadow:0 2px 0 #b8d4bd;
+}
+#game .game-panel .answer.wrong{
+  background:linear-gradient(110deg,#faece7,#f3dcd5);
+  border:2px solid #bd6557;color:#8e382e;box-shadow:0 2px 0 #e5c2b9;
+}
+#game .game-panel .feedback{
+  background:linear-gradient(135deg,#f3ead8,#eee1c9);
+  border:1px solid #d7c29b;border-radius:13px;
+  color:#51432f;padding:8px 11px;
+}
+#game #next{
+  border-radius:13px;background:linear-gradient(110deg,#2e6a55,#1d493b);
+  box-shadow:0 4px 0 #15392f;
+}
+#game #next:active{box-shadow:0 1px 0 #15392f}
+
 /* تثبيت أبعاد منطقة السؤال والإجابات طوال اللعب */
 #game .game-panel{min-height:0}
 #game .game-panel .artbox{height:clamp(42px,8vh,68px);flex:0 0 clamp(42px,8vh,68px)}
