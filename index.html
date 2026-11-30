@@ -21,6 +21,7 @@ h1{font-size:clamp(23px,6vw,32px);line-height:1.25;margin:0;color:var(--ink)}
 .lead{font-size:14px;line-height:1.6;color:var(--muted);margin:0 auto;max-width:420px}
 .btn{width:100%;max-width:360px;border:0;border-radius:13px;padding:12px 18px;font-weight:850;background:var(--green);color:white;box-shadow:0 5px 0 #15392f}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #15392f}
+.install-btn{background:#b18135;box-shadow:0 5px 0 #805c24}.install-btn:active{box-shadow:0 2px 0 #805c24}.install-btn[hidden]{display:none!important}
 .note{font-size:11px;color:var(--muted);text-align:center;line-height:1.45;margin:0}
 .founder-mark{font-size:11px;color:var(--muted);margin-top:2px}
 .hidden{display:none!important}
@@ -61,6 +62,7 @@ footer,#feedStatus,.top{display:none!important}#game .game-panel{justify-content
 <h1>رحلة عبر تاريخ اليمن</h1>
 <p class="lead">١٠٠ بطاقة من تاريخ اليمن. اختر الإجابة واكتشف المعلومة.</p>
 <button class="btn" id="start">ابدأ الرحلة</button>
+<button class="btn install-btn" id="installApp" type="button">تحميل البرنامج</button>
 <p class="note">الصحيح +١ نقطة · الخطأ −١ نقطة</p><div class="founder-mark">تأسيس وتطوير: علي النهدي</div>
 </section>
 <section id="game" class="hidden">
@@ -138,6 +140,20 @@ function render(){locked=false;const x=order[pos];correctOptionIndex=0;$("count"
 function choose(i){if(locked)return;locked=true;const x=order[pos],buttons=[...$("answers").children];buttons.forEach((b,n)=>{b.disabled=true;if(n===correctOptionIndex)b.classList.add("correct");if(n===i&&i!==correctOptionIndex)b.classList.add("wrong")});if(i===correctOptionIndex){score++;right++}else{score--;wrong++}$("score").textContent=ar(score);$("feedback").className="feedback "+(i===correctOptionIndex?"good":"bad");$("feedback").innerHTML="<strong>"+(i===correctOptionIndex?"إجابة صحيحة! +١ نقطة":"إجابة غير صحيحة −١ نقطة")+"</strong>"+x.i;if(x.source&&x.source.url){const source=document.createElement("a");source.href=x.source.url;source.target="_blank";source.rel="noopener noreferrer";source.textContent="المصدر: "+x.source.title;source.style.cssText="display:inline-block;margin-top:9px;color:#245b4b;font-weight:800;text-decoration:underline";$("feedback").appendChild(source);}$("feedback").classList.remove("hidden");$("next").classList.remove("hidden")}
 function next(){pos++;if(pos>=order.length){document.body.classList.remove("playing");$("game").classList.add("hidden");$("result").classList.remove("hidden");$("finalScore").textContent=ar(score);$("right").textContent=ar(right);$("wrong").textContent=ar(wrong);$("total").textContent=ar(order.length);return}render()}
 $("start").onclick=start;$("again").onclick=start;$("next").onclick=next;
+let installPrompt=null;
+const installButton=$("installApp");
+const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+function updateInstallButton(){if(isStandalone())installButton.hidden=true;}
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;installButton.hidden=false;});
+window.addEventListener("appinstalled",()=>{installPrompt=null;installButton.hidden=true;});
+installButton.addEventListener("click",async()=>{
+ if(isStandalone()){installButton.hidden=true;return;}
+ if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;return;}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ alert(ios?"لتثبيت اللعبة على جهازك: اضغط زر المشاركة في Safari، ثم اختر «إضافة إلى الشاشة الرئيسية».":"لتثبيت اللعبة: افتح قائمة المتصفح ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».");
+});
+updateInstallButton();
+window.matchMedia("(display-mode: standalone)").addEventListener?.("change",updateInstallButton);
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body></html>
