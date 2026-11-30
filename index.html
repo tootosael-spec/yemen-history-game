@@ -235,7 +235,8 @@ let cards = [
 ];
 const $=id=>document.getElementById(id);let order=[],pos=0,score=0,right=0,wrong=0,locked=false,correctOptionIndex=0;
 const CARD_FEED="https://raw.githubusercontent.com/tootosael-spec/yemen-history-game/main/data/cards.json";
-const CACHE_KEY="yemen-history-cards-v3";
+const CACHE_KEY="yemen-history-cards-v4";
+const PROGRESS_KEY="yemen-history-progress-v1";
 async function refreshCardBank(){
  try{
   const response=await fetch(CARD_FEED+"?v="+Date.now(),{cache:"no-store"});
@@ -256,15 +257,30 @@ function updateFeedLabel(date,online){
  const when=date?new Intl.DateTimeFormat("ar",{dateStyle:"medium"}).format(new Date(date)):"";
  el.textContent=online?"تم تحديث بنك البطاقات من الإنترنت · "+when:when?"تعمل اللعبة بآخر نسخة محفوظة · "+when:"تعمل اللعبة بالنسخة المدمجة حالياً";
 }
-refreshCardBank();
+const bankReady=refreshCardBank();
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 function shuffle(a){const result=[...a];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}return result}
 function normalizeQuestion(value){return String(value||"").normalize("NFKC").replace(/[ًٌٍَُِّْـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ـ/g,"").replace(/[^\u0621-\u064A\u0660-\u0669a-zA-Z0-9]+/g," ").trim().replace(/\s+/g," ")}
 function uniqueQuestionCards(list){const seen=new Set();return list.filter(card=>{const key=normalizeQuestion(card.i||card.q);if(!key||seen.has(key))return false;seen.add(key);return true})}
-function start(){document.body.classList.add("playing");order=shuffle(uniqueQuestionCards(cards));pos=0;score=0;right=0;wrong=0;$("home").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");render()}
+function readProgress(){try{return JSON.parse(localStorage.getItem(PROGRESS_KEY)||"null")}catch(e){return null}}
+function saveProgress(next=pos,completed=false){try{localStorage.setItem(PROGRESS_KEY,JSON.stringify({next,score,right,wrong,completed,bankCount:cards.length}))}catch(e){}}
+async function start(){
+ await bankReady;
+ document.body.classList.add("playing");
+ order=uniqueQuestionCards(cards);
+ const saved=readProgress();
+ if(saved&&saved.bankCount===order.length&&!saved.completed){
+  score=Number(saved.score)||0;right=Number(saved.right)||0;wrong=Number(saved.wrong)||0;
+  pos=Math.min(Math.max(0,Number(saved.next)||0),order.length);
+ }else{pos=0;score=0;right=0;wrong=0}
+ $("home").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");
+ if(pos>=order.length){showResults();return}
+ render();
+}
 function render(){locked=false;const x=order[pos];correctOptionIndex=0;$("count").textContent=ar(pos+1)+" / "+ar(order.length);$("score").textContent=ar(score);$("category").textContent=x.c;$("qnum").textContent="بطاقة "+ar(pos+1);$("bar").style.width=(pos/order.length*100)+"%";$("art").textContent=x.e;$("question").textContent=x.q;$("feedback").classList.add("hidden");$("next").classList.add("hidden");$("next").textContent=pos===order.length-1?"عرض النتيجة":"السؤال التالي";$("answers").innerHTML="";const optionOrder=shuffle([0,1,2,3]);correctOptionIndex=optionOrder.indexOf(x.a);optionOrder.forEach((sourceIndex,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=ar(i+1)+" ـ "+x.o[sourceIndex];b.onclick=()=>choose(i);$("answers").appendChild(b)})}
-function choose(i){if(locked)return;locked=true;const x=order[pos],buttons=[...$("answers").children];buttons.forEach((b,n)=>{b.disabled=true;if(n===correctOptionIndex)b.classList.add("correct");if(n===i&&i!==correctOptionIndex)b.classList.add("wrong")});if(i===correctOptionIndex){score++;right++}else{score--;wrong++}$("score").textContent=ar(score);$("feedback").className="feedback "+(i===correctOptionIndex?"good":"bad");$("feedback").innerHTML="<strong>"+(i===correctOptionIndex?"إجابة صحيحة! +١ نقطة":"إجابة غير صحيحة −١ نقطة")+"</strong>"+x.i;if(x.source&&x.source.url){const source=document.createElement("a");source.href=x.source.url;source.target="_blank";source.rel="noopener noreferrer";source.textContent="المصدر: "+x.source.title;source.style.cssText="display:inline-block;margin-top:9px;color:#245b4b;font-weight:800;text-decoration:underline";$("feedback").appendChild(source);}$("feedback").classList.remove("hidden");$("next").classList.remove("hidden")}
-function next(){pos++;if(pos>=order.length){document.body.classList.remove("playing");$("game").classList.add("hidden");$("result").classList.remove("hidden");$("finalScore").textContent=ar(score);$("right").textContent=ar(right);$("wrong").textContent=ar(wrong);$("total").textContent=ar(order.length);return}render()}
+function choose(i){if(locked)return;locked=true;const x=order[pos],buttons=[...$("answers").children];buttons.forEach((b,n)=>{b.disabled=true;if(n===correctOptionIndex)b.classList.add("correct");if(n===i&&i!==correctOptionIndex)b.classList.add("wrong")});if(i===correctOptionIndex){score++;right++}else{score--;wrong++}$("score").textContent=ar(score);saveProgress(pos+1,false);$("feedback").className="feedback "+(i===correctOptionIndex?"good":"bad");$("feedback").innerHTML="<strong>"+(i===correctOptionIndex?"إجابة صحيحة! +١ نقطة":"إجابة غير صحيحة −١ نقطة")+"</strong>"+x.i;if(x.source&&x.source.url){const source=document.createElement("a");source.href=x.source.url;source.target="_blank";source.rel="noopener noreferrer";source.textContent="المصدر: "+x.source.title;source.style.cssText="display:inline-block;margin-top:9px;color:#245b4b;font-weight:800;text-decoration:underline";$("feedback").appendChild(source);}$("feedback").classList.remove("hidden");$("next").classList.remove("hidden")}
+function showResults(){saveProgress(order.length,true);document.body.classList.remove("playing");$("game").classList.add("hidden");$("result").classList.remove("hidden");$("finalScore").textContent=ar(score);$("right").textContent=ar(right);$("wrong").textContent=ar(wrong);$("total").textContent=ar(order.length)}
+function next(){pos++;if(pos>=order.length){showResults();return}render()}
 $("start").onclick=start;$("again").onclick=start;$("next").onclick=next;
 let installPrompt=null;
 const installButton=$("installApp");
