@@ -63,7 +63,7 @@ footer{text-align:center;color:#887c68;font-size:11px;margin-top:auto;padding:20
 <footer>رحلة عبر تاريخ اليمن · محتوى تعليمي قابل للتطوير والتوثيق</footer>
 </main>
 <script>
-const cards = [
+let cards = [
 {c:"اليمن القديم",e:"🏺",q:"ما الاسم الذي أطلقه الجغرافيون والمؤرخون القدماء على جنوب شبه الجزيرة العربية الذي يضم اليمن؟",o:["بلاد الشام","العربية السعيدة","بلاد الرافدين","الأناضول"],a:1,i:"استُخدم اسم العربية السعيدة (Arabia Felix) في المصادر الرومانية القديمة لوصف جنوب الجزيرة العربية، لارتباطه بالتجارة والخصوبة النسبية."},
 {c:"مملكة سبأ",e:"🌿",q:"ما المدينة التي ارتبطت تاريخياً بمملكة سبأ وكانت عاصمتها؟",o:["مأرب","عدن","زبيد","صنعاء"],a:0,i:"كانت مأرب مركزاً سياسياً واقتصادياً مهماً لمملكة سبأ، وتضم آثاراً بارزة من تاريخ المملكة."},
 {c:"مملكة سبأ",e:"💧",q:"ما المنشأة الهندسية الأشهر المرتبطة بمملكة سبأ في مأرب؟",o:["قناة السويس","سد مأرب","سد الفرات","قناطر بعلبك"],a:1,i:"يمثل سد مأرب نظاماً متقدماً لإدارة مياه السيول والري، وكان أساسياً لازدهار الزراعة في وادي أذنة."},
@@ -85,12 +85,35 @@ const cards = [
 {c:"اليمن الحديث",e:"⚓",q:"ما المدينة اليمنية التي عُرفت تاريخياً كميناء مهم على بحر العرب وخليج عدن؟",o:["عدن","ذمار","إب","يريم"],a:0,i:"اكتسبت عدن أهمية بحرية وتجارية كبيرة بسبب موقعها عند مدخل البحر الأحمر وقربها من طرق الملاحة الدولية."},
 {c:"اليمن الحديث",e:"☕",q:"بأي منتج ارتبط اسم ميناء المخا عالمياً؟",o:["القهوة","الحرير","السكر","الكاكاو"],a:0,i:"ارتبط اسم المخا بتجارة البن اليمني، ومنها انتشر اسم موكا في لغات وأسواق عالمية."}
 ];
-const $=id=>document.getElementById(id);let order=[],pos=0,score=0,right=0,wrong=0,locked=false;
+const $=id=>document.getElementById(id);let order=[],pos=0,score=0,right=0,wrong=0,locked=false,correctOptionIndex=0;
+const CARD_FEED="https://raw.githubusercontent.com/tootosael-spec/yemen-history-game/main/data/cards.json";
+const CACHE_KEY="yemen-history-cards-v2";
+async function refreshCardBank(){
+ try{
+  const response=await fetch(CARD_FEED+"?v="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("network");
+  const data=await response.json();
+  if(!Array.isArray(data.cards)||data.cards.length!==100)throw new Error("invalid bank");
+  cards=data.cards;
+  try{localStorage.setItem(CACHE_KEY,JSON.stringify(data));}catch(e){}
+  updateFeedLabel(data.updatedAt,true);
+ }catch(e){
+  try{const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");if(cached&&Array.isArray(cached.cards)&&cached.cards.length===100){cards=cached.cards;updateFeedLabel(cached.updatedAt,false);return;}}catch(ignore){}
+  updateFeedLabel(null,false);
+ }
+}
+function updateFeedLabel(date,online){
+ let el=document.getElementById("feedStatus");
+ if(!el){el=document.createElement("div");el.id="feedStatus";el.className="note";document.querySelector("footer").before(el);}
+ const when=date?new Intl.DateTimeFormat("ar",{dateStyle:"medium"}).format(new Date(date)):"";
+ el.textContent=online?"تم تحديث بنك البطاقات من الإنترنت · "+when:when?"تعمل اللعبة بآخر نسخة محفوظة · "+when:"تعمل اللعبة بالنسخة المدمجة حالياً";
+}
+refreshCardBank();
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function start(){order=shuffle(cards);pos=0;score=0;right=0;wrong=0;$("home").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");render()}
-function render(){locked=false;const x=order[pos];$("count").textContent=ar(pos+1)+" / "+ar(order.length);$("score").textContent=ar(score);$("category").textContent=x.c;$("qnum").textContent="بطاقة "+ar(pos+1);$("bar").style.width=(pos/order.length*100)+"%";$("art").textContent=x.e;$("question").textContent=x.q;$("feedback").classList.add("hidden");$("next").classList.add("hidden");$("next").textContent=pos===order.length-1?"عرض النتيجة":"السؤال التالي";$("answers").innerHTML="";x.o.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=ar(i+1)+" ـ "+v;b.onclick=()=>choose(i);$("answers").appendChild(b)})}
-function choose(i){if(locked)return;locked=true;const x=order[pos],buttons=[...$("answers").children];buttons.forEach((b,n)=>{b.disabled=true;if(n===x.a)b.classList.add("correct");if(n===i&&i!==x.a)b.classList.add("wrong")});if(i===x.a){score++;right++}else{score--;wrong++}$("score").textContent=ar(score);$("feedback").className="feedback "+(i===x.a?"good":"bad");$("feedback").innerHTML="<strong>"+(i===x.a?"إجابة صحيحة! +١ نقطة":"إجابة غير صحيحة −١ نقطة")+"</strong>"+x.i;$("feedback").classList.remove("hidden");$("next").classList.remove("hidden")}
+function render(){locked=false;const x=order[pos];correctOptionIndex=0;$("count").textContent=ar(pos+1)+" / "+ar(order.length);$("score").textContent=ar(score);$("category").textContent=x.c;$("qnum").textContent="بطاقة "+ar(pos+1);$("bar").style.width=(pos/order.length*100)+"%";$("art").textContent=x.e;$("question").textContent=x.q;$("feedback").classList.add("hidden");$("next").classList.add("hidden");$("next").textContent=pos===order.length-1?"عرض النتيجة":"السؤال التالي";$("answers").innerHTML="";const optionOrder=shuffle([0,1,2,3]);correctOptionIndex=optionOrder.indexOf(x.a);optionOrder.forEach((sourceIndex,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=ar(i+1)+" ـ "+x.o[sourceIndex];b.onclick=()=>choose(i);$("answers").appendChild(b)})}
+function choose(i){if(locked)return;locked=true;const x=order[pos],buttons=[...$("answers").children];buttons.forEach((b,n)=>{b.disabled=true;if(n===correctOptionIndex)b.classList.add("correct");if(n===i&&i!==correctOptionIndex)b.classList.add("wrong")});if(i===correctOptionIndex){score++;right++}else{score--;wrong++}$("score").textContent=ar(score);$("feedback").className="feedback "+(i===x.a?"good":"bad");$("feedback").innerHTML="<strong>"+(i===x.a?"إجابة صحيحة! +١ نقطة":"إجابة غير صحيحة −١ نقطة")+"</strong>"+x.i;$("feedback").classList.remove("hidden");$("next").classList.remove("hidden")}
 function next(){pos++;if(pos>=order.length){$("game").classList.add("hidden");$("result").classList.remove("hidden");$("finalScore").textContent=ar(score);$("right").textContent=ar(right);$("wrong").textContent=ar(wrong);$("total").textContent=ar(order.length);return}render()}
 $("start").onclick=start;$("again").onclick=start;$("next").onclick=next;
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
