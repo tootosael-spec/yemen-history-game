@@ -115,6 +115,20 @@ footer,#feedStatus,.top{display:none!important}#game .game-panel{justify-content
 }
 #game #next:active{box-shadow:0 1px 0 #15392f}
 
+
+/* شاشة بداية موسوعية */
+.home-hero{gap:clamp(6px,1.25vh,12px);padding:clamp(10px,2.2vh,18px) clamp(13px,4vw,24px)}
+.home-kicker{color:#946c31;background:#eee3cd;border:1px solid #d8c39b;border-radius:99px;padding:5px 13px;font-size:11px;font-weight:850}
+.home-visual{width:min(100%,440px);position:relative;border-radius:18px;overflow:hidden;border:1px solid #c5a36d;box-shadow:0 7px 18px #19392c26;flex-shrink:1;min-height:0}
+.home-visual svg{display:block;width:100%;height:auto;max-height:clamp(105px,23vh,175px)}
+.visual-caption{position:absolute;bottom:0;left:0;right:0;padding:5px 8px;background:#102d26c9;color:#f4e4c2;font-size:9px}
+.home-hero h1{color:#1c4135;text-shadow:0 1px #fff}
+.home-facts{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.home-facts span{background:#f0e6d4;border:1px solid #dfceb0;color:#6f572f;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:750}
+.home-hero .btn{flex-shrink:0}
+@media(max-height:620px){.home-hero{gap:5px;padding:8px 14px}.home-visual svg{max-height:clamp(75px,17vh,110px)}.home-facts{gap:4px}.home-facts span{padding:3px 7px}.home-hero .note{font-size:10px}}
+@media(max-height:500px){.home-facts,.visual-caption{display:none}.home-visual svg{max-height:78px}}
+
 /* تثبيت أبعاد منطقة السؤال والإجابات طوال اللعب */
 #game .game-panel{min-height:0}
 #game .game-panel .artbox{height:clamp(42px,8vh,68px);flex:0 0 clamp(42px,8vh,68px)}
@@ -148,13 +162,32 @@ footer,#feedStatus,.top{display:none!important}#game .game-panel{justify-content
 <body>
 <main class="shell">
 
-<section id="home" class="panel hero">
-<div class="hero-art">🏛️</div>
+<section id="home" class="panel hero home-hero">
+<div class="home-kicker">موسوعة تفاعلية مصغّرة</div>
+<div class="home-visual" role="img" aria-label="رسم توضيحي مستوحى من العمارة اليمنية القديمة">
+<svg viewBox="0 0 520 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#315e50"/><stop offset="1" stop-color="#17382f"/></linearGradient><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#f2d89e"/><stop offset="1" stop-color="#bd8b48"/></linearGradient></defs>
+<rect width="520" height="210" rx="18" fill="url(#sky)"/><circle cx="405" cy="53" r="25" fill="url(#sun)" opacity=".95"/>
+<path d="M0 155 75 103l56 42 70-65 76 73 78-54 88 55 77-42v98H0Z" fill="#294b40"/>
+<path d="M0 176 95 143l70 24 84-48 85 48 80-28 106 35v36H0Z" fill="#1c4035"/>
+<g fill="#d8b77e" stroke="#f0d9ad" stroke-width="2">
+<path d="M115 163V91h48v72z"/><path d="M121 91V70h36v21z"/><path d="M128 70V55h22v15z"/>
+<path d="M175 166V112h44v54z"/><path d="M181 112V94h32v18z"/>
+<path d="M285 166V76h58v90z"/><path d="M292 76V55h44v21z"/><path d="M300 55V39h28v16z"/>
+<path d="M350 164V105h45v59z"/><path d="M356 105V87h33v18z"/>
+</g>
+<g fill="#244438"><path d="M125 105h9v13h-9zm20 0h9v13h-9zm-20 25h9v13h-9zm20 0h9v13h-9zM297 92h10v14h-10zm24 0h10v14h-10zm-24 27h10v14h-10zm24 0h10v14h-10zM363 119h9v13h-9zm17 0h9v13h-9z"/></g>
+<path d="M0 181q130-24 260 0t260 0v29H0Z" fill="#102d26" opacity=".8"/>
+<path d="M20 18h480v174H20z" fill="none" stroke="#e7cc96" stroke-opacity=".42" stroke-width="1.5" rx="15"/>
+</svg>
+<div class="visual-caption">رسم توضيحي مستوحى من العمارة اليمنية القديمة</div>
+</div>
 <h1>رحلة عبر تاريخ اليمن</h1>
-<p class="lead">١٠٠ بطاقة من تاريخ اليمن. اختر الإجابة واكتشف المعلومة.</p>
+<p class="lead">اكتشف حضارات اليمن ومدنه ومعالمه عبر ١٠٠ بطاقة سؤال ومعلومة.</p>
+<div class="home-facts"><span>١٠٠ بطاقة تاريخية</span><span>٤ اختيارات لكل سؤال</span><span>تعلّم واكتشف</span></div>
 <button class="btn" id="start">ابدأ الرحلة</button>
-<button class="btn install-btn" id="installApp" type="button">تحميل البرنامج</button>
-<p class="note">الصحيح +١ نقطة · الخطأ −١ نقطة</p><div class="founder-mark">تأسيس وتطوير: علي النهدي</div>
+<button class="btn install-btn" id="installApp" type="button">أضف اللعبة إلى هاتفك</button>
+<p class="note">الإجابة الصحيحة +١ نقطة · الإجابة الخاطئة −١ نقطة</p>
 </section>
 <section id="game" class="hidden">
 <div class="stats"><div class="stat">السؤال<b id="count">١ / ٢٠</b></div><div class="stat">النقاط<b id="score">٠</b></div><div class="stat">التصنيف<b id="category">التاريخ القديم</b></div></div>
