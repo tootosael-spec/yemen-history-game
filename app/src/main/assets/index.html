@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173d35">
+<meta name="description" content="رحلة تفاعلية للتعرّف على تاريخ اليمن وحضارته عبر الأسئلة.">
+<link rel="manifest" href="manifest.json">
+<title>رحلة عبر تاريخ اليمن</title>
+<style>
+:root{--ink:#18372f;--green:#245b4b;--gold:#c99b4a;--sand:#f4ead6;--paper:#fffaf0;--muted:#776f60;--red:#a94e42}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#e8d8b7 0,#f5eddf 45%,#e8ddca 100%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100svh}
+button{font:inherit;cursor:pointer}.shell{width:min(100%,620px);margin:auto;padding:18px 16px 32px;min-height:100svh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.brand{font-weight:900;letter-spacing:.2px}.mark{width:42px;height:42px;border-radius:14px;background:var(--ink);color:#f6d99f;display:grid;place-items:center;font-size:23px;box-shadow:0 5px 15px #18372f30}
+.panel{background:var(--paper);border:1px solid #d8c49e;border-radius:26px;padding:24px;box-shadow:0 16px 40px #543b1d17;position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:8px;border:1px solid #e7d9bd;border-radius:19px;pointer-events:none}
+.hero{text-align:center;padding:30px 22px}.eyebrow{color:#98743a;font-size:12px;font-weight:800;letter-spacing:2px}.hero-art{font-size:68px;margin:15px 0 5px;filter:drop-shadow(0 6px 3px #6e512333)}
+h1{font-size:clamp(27px,7vw,39px);line-height:1.35;margin:8px 0 12px;color:var(--ink)}h2{font-size:22px;margin:0 0 10px}.lead{color:var(--muted);line-height:1.9;margin:0 auto 22px;max-width:430px}
+.btn{border:0;border-radius:15px;padding:15px 22px;font-weight:850;background:var(--green);color:white;width:100%;box-shadow:0 7px 0 #15392f;transition:transform .12s,box-shadow .12s}.btn:active{transform:translateY(4px);box-shadow:0 3px 0 #15392f}.btn.secondary{background:#efe3ca;color:var(--ink);box-shadow:none;border:1px solid #d8c49e;margin-top:12px}
+.meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}.pill{background:#f0e5d0;border:1px solid #dfcfaf;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:750;color:#695331}
+.hidden{display:none!important}.stats{display:flex;justify-content:space-between;gap:8px;margin-bottom:14px}.stat{background:#fffaf0d9;border:1px solid #dfcfaf;border-radius:13px;padding:9px 12px;flex:1;text-align:center;font-size:12px;color:var(--muted)}.stat b{display:block;font-size:18px;color:var(--ink)}
+.progress{height:7px;background:#dfd2ba;border-radius:9px;overflow:hidden;margin:8px 0 20px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#b18135,#e1bd70);width:0;transition:width .25s}
+.qhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.qnum{font-size:12px;color:var(--muted);font-weight:800}
+.artbox{height:145px;border-radius:18px;background:linear-gradient(145deg,#214b40,#142f2a);display:grid;place-items:center;margin:10px 0 18px;position:relative;overflow:hidden}.artbox:before,.artbox:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #e6c98c55;transform:rotate(45deg)}.artbox:after{width:120px;height:120px}.artemoji{font-size:62px;z-index:1;filter:drop-shadow(0 5px 4px #0005)}
+.question{font-size:20px;line-height:1.7;font-weight:850;margin:8px 0 18px}.answers{display:grid;gap:10px}.answer{width:100%;text-align:right;background:#fff;border:1.5px solid #e2d5bd;border-radius:14px;padding:14px 15px;color:var(--ink);font-weight:700;line-height:1.5}.answer:active{transform:scale(.99)}.answer.correct{background:#e2f0e5;border-color:#39845a;color:#205d39}.answer.wrong{background:#f8e5df;border-color:#bd6557;color:#8e382e}.answer:disabled{cursor:default}
+.feedback{margin-top:16px;padding:15px;border-radius:15px;background:#f1e8d6;border:1px solid #dfcfaf;line-height:1.8}.feedback strong{display:block;margin-bottom:4px}.feedback.good strong{color:#286744}.feedback.bad strong{color:#9c4238}
+.note{font-size:12px;color:var(--muted);text-align:center;line-height:1.8;margin:18px 4px 0}.result{text-align:center}.score{font-size:60px;font-weight:950;color:#a6782f;margin:8px}.resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0}.resultgrid div{background:#f1e7d5;border-radius:14px;padding:12px 4px;font-size:12px;color:var(--muted)}.resultgrid b{display:block;font-size:22px;color:var(--ink)}
+footer{text-align:center;color:#887c68;font-size:11px;margin-top:auto;padding:20px 0 0}
+@media(min-width:560px){.shell{padding-top:28px}.panel{padding:30px}.hero{padding:42px 32px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand">موسوعة تفاعلية مصغّرة</div><div class="mark">𐩣</div></header>
+<section id="home" class="panel hero">
+<div class="eyebrow">حكاية حضارة عبر الزمن</div><div class="hero-art">🏛️</div>
+<h1>رحلة عبر تاريخ اليمن</h1>
+<p class="lead">اختبر معلوماتك واكتشف محطات من تاريخ اليمن، من الممالك القديمة وسدودها ونقوشها إلى العصور الإسلامية والتاريخ الحديث.</p>
+<div class="meta"><span class="pill">أسئلة ثقافية</span><span class="pill">٤ اختيارات</span><span class="pill">تحدّي بالنقاط</span></div>
+<p class="lead" style="font-size:14px">معرفة التاريخ تساعدنا على فهم هويتنا، والاعتزاز بإرثنا الحضاري، وتقدير إسهام اليمن في التاريخ الإنساني.</p>
+<button class="btn" id="start">ابدأ الرحلة</button>
+<p class="note">الإجابة الصحيحة +١ نقطة · الإجابة الخاطئة −١ نقطة</p>
+</section>
+<section id="game" class="hidden">
+<div class="stats"><div class="stat">السؤال<b id="count">١ / ٢٠</b></div><div class="stat">النقاط<b id="score">٠</b></div><div class="stat">التصنيف<b id="category">التاريخ القديم</b></div></div>
+<div class="progress"><span id="bar"></span></div>
+<div class="panel">
+<div class="qhead"><span class="eyebrow">محطة تاريخية</span><span class="qnum" id="qnum">بطاقة ١</span></div>
+<div class="artbox"><div class="artemoji" id="art">🏺</div></div>
+<div class="question" id="question"></div>
+<div class="answers" id="answers"></div>
+<div id="feedback" class="feedback hidden" aria-live="polite"></div>
+<button id="next" class="btn hidden" style="margin-top:16px">السؤال التالي</button>
+</div>
+</section>
+<section id="result" class="panel result hidden">
+<div class="eyebrow">انتهت الرحلة</div><div class="hero-art">🏆</div><h1>أحسنت! وصلت إلى النهاية</h1>
+<div class="score" id="finalScore">٠</div><div>مجموع نقاطك</div>
+<div class="resultgrid"><div>إجابات صحيحة<b id="right">٠</b></div><div>إجابات خاطئة<b id="wrong">٠</b></div><div>عدد البطاقات<b id="total">٢٠</b></div></div>
+<p class="lead">كل سؤال فرصة جديدة للتعرّف على تاريخ اليمن الغني.</p>
+<button class="btn" id="again">أعد الرحلة</button>
+</section>
+<footer>رحلة عبر تاريخ اليمن · محتوى تعليمي قابل للتطوير والتوثيق</footer>
+</main>
+<script>
+const cards = [
+{c:"اليمن القديم",e:"🏺",q:"ما الاسم الذي أطلقه الجغرافيون والمؤرخون القدماء على جنوب شبه الجزيرة العربية الذي يضم اليمن؟",o:["بلاد الشام","العربية السعيدة","بلاد الرافدين","الأناضول"],a:1,i:"استُخدم اسم العربية السعيدة (Arabia Felix) في المصادر الرومانية القديمة لوصف جنوب الجزيرة العربية، لارتباطه بالتجارة والخصوبة النسبية."},
+{c:"مملكة سبأ",e:"🌿",q:"ما المدينة التي ارتبطت تاريخياً بمملكة سبأ وكانت عاصمتها؟",o:["مأرب","عدن","زبيد","صنعاء"],a:0,i:"كانت مأرب مركزاً سياسياً واقتصادياً مهماً لمملكة سبأ، وتضم آثاراً بارزة من تاريخ المملكة."},
+{c:"مملكة سبأ",e:"💧",q:"ما المنشأة الهندسية الأشهر المرتبطة بمملكة سبأ في مأرب؟",o:["قناة السويس","سد مأرب","سد الفرات","قناطر بعلبك"],a:1,i:"يمثل سد مأرب نظاماً متقدماً لإدارة مياه السيول والري، وكان أساسياً لازدهار الزراعة في وادي أذنة."},
+{c:"مملكة سبأ",e:"🪨",q:"ما نوع الكتابة التي استُخدمت في كثير من النقوش اليمنية القديمة؟",o:["المسمارية","الخط المسند","اللاتينية","الهيروغليفية"],a:1,i:"الخط المسند هو نظام كتابة قديم استُخدم في جنوب الجزيرة العربية، وتظهر نقوشه على المعابد والمنشآت والآثار."},
+{c:"مملكة سبأ",e:"👑",q:"ما اللقب الذي حملته حاكمة سبأ في الرواية القرآنية؟",o:["الملكة بلقيس","زنوبيا","كليوباترا","شجرة الدر"],a:0,i:"يرد في القرآن ذكر ملكة سبأ دون تسمية صريحة؛ واسم بلقيس اشتهر في التراث والتقاليد اللاحقة."},
+{c:"مملكة سبأ",e:"🛤️",q:"بماذا اشتهرت ممالك جنوب الجزيرة العربية اقتصادياً في العالم القديم؟",o:["تجارة اللبان والمرّ","تجارة الفراء القطبي","صناعة الورق","تجارة الشاي"],a:0,i:"كان اللبان والمرّ من السلع الثمينة التي نُقلت عبر طرق التجارة القديمة من جنوب الجزيرة إلى مناطق واسعة."},
+{c:"مملكة معين",e:"🐪",q:"ما المدينة التي تُعد من أبرز مراكز مملكة معين؟",o:["قرناو","تريم","تعز","المخا"],a:0,i:"تقع قرناو قرب الجوف، وهي من أهم المواقع الأثرية المرتبطة بمملكة معين."},
+{c:"مملكة معين",e:"🧭",q:"بأي نشاط ارتبط المعينيون بصورة خاصة؟",o:["التجارة والقوافل","صيد الحيتان في القطب","صناعة المحركات","الملاحة الفضائية"],a:0,i:"اشتهر المعينيون بدورهم التجاري وبشبكات القوافل التي ربطت جنوب الجزيرة بمناطق أخرى."},
+{c:"مملكة قتبان",e:"🏛️",q:"أين قامت مملكة قتبان القديمة بصورة رئيسية؟",o:["وادي بيحان","وادي النيل","سهل البقاع","وادي الأردن"],a:0,i:"كان وادي بيحان في شبوة مركزاً رئيسياً لمملكة قتبان، ومن أشهر مواقعها مدينة تمنع."},
+{c:"مملكة قتبان",e:"🪙",q:"ما اسم عاصمة مملكة قتبان المعروفة في النقوش والآثار؟",o:["تمنع","ظفار","قرناو","شبام"],a:0,i:"تمنع، المعروفة أيضاً باسم هجر كحلان، كانت عاصمة مملكة قتبان ومركزاً تجارياً مهماً."},
+{c:"مملكة حضرموت",e:"🌴",q:"ما المدينة التي كانت عاصمة مملكة حضرموت القديمة؟",o:["شبوة القديمة","صنعاء","عدن","إب"],a:0,i:"كانت شبوة القديمة عاصمة مملكة حضرموت، وموقعها الأثري يقع في محافظة شبوة الحالية."},
+{c:"مملكة حضرموت",e:"🌿",q:"بأي سلعة عطرية ارتبطت حضرموت القديمة وطرق تجارتها؟",o:["اللبان","الكاكاو","البن البرازيلي","القطن الأمريكي"],a:0,i:"كانت مناطق حضرموت من البيئات المهمة لإنتاج اللبان، الذي شكّل سلعة ثمينة في التجارة القديمة."},
+{c:"مملكة حمير",e:"👑",q:"ما المدينة التي أصبحت مركزاً ملكياً بارزاً لمملكة حمير؟",o:["ظفار يريم","قرناو","تمنع","شبوة القديمة"],a:0,i:"كانت ظفار يريم في المرتفعات اليمنية مركزاً مهماً لمملكة حمير، وتضم بقايا أثرية ونقوشاً."},
+{c:"مملكة حمير",e:"🪨",q:"أي مملكة يمنية قديمة برزت بعد تراجع ممالك سبأ وقتبان وحضرموت؟",o:["حمير","أكد","الأنباط","الفراعنة"],a:0,i:"برزت مملكة حمير قوةً سياسية في جنوب الجزيرة العربية، وامتد نفوذها على مراحل إلى مناطق واسعة."},
+{c:"مملكة حمير",e:"🗣️",q:"ما اللغة التي كُتبت بها نقوش حميرية كثيرة؟",o:["لغات جنوب الجزيرة القديمة","اليونانية فقط","الفارسية الحديثة","السنسكريتية"],a:0,i:"تُظهر النقوش الحميرية استخدام لغات جنوب الجزيرة العربية القديمة، ومنها السبئية المتأخرة وما يُعرف بالحميرية."},
+{c:"اليمن والإسلام",e:"🕌",q:"في أي قرن ميلادي دخل الإسلام إلى اليمن في عهد النبي محمد؟",o:["القرن السابع","القرن الثالث","القرن العاشر","القرن الخامس عشر"],a:0,i:"دخل الإسلام إلى اليمن في القرن السابع الميلادي، وشهدت المنطقة وفوداً ورسائل ومبعوثين في العهد النبوي."},
+{c:"العصور الإسلامية",e:"📚",q:"ما المدينة اليمنية التي اشتهرت تاريخياً بالعلم والمدارس في العصر الإسلامي؟",o:["زبيد","مأرب القديمة فقط","تمنع","قرناو"],a:0,i:"كانت زبيد مركزاً علمياً مهماً، وازدهرت فيها المدارس والعلوم، وأُدرجت مدينتها التاريخية ضمن قائمة التراث العالمي."},
+{c:"العصور الإسلامية",e:"🕌",q:"ما اسم الجامع التاريخي الشهير في صنعاء الذي يعود تأسيسه إلى صدر الإسلام؟",o:["الجامع الكبير","الجامع الأزهر","الجامع الأموي","جامع القيروان"],a:0,i:"يُعد الجامع الكبير بصنعاء من أقدم المساجد الإسلامية، وتضم مكتبته ومحيطه شواهد مهمة من التاريخ الإسلامي."},
+{c:"اليمن الحديث",e:"⚓",q:"ما المدينة اليمنية التي عُرفت تاريخياً كميناء مهم على بحر العرب وخليج عدن؟",o:["عدن","ذمار","إب","يريم"],a:0,i:"اكتسبت عدن أهمية بحرية وتجارية كبيرة بسبب موقعها عند مدخل البحر الأحمر وقربها من طرق الملاحة الدولية."},
+{c:"اليمن الحديث",e:"☕",q:"بأي منتج ارتبط اسم ميناء المخا عالمياً؟",o:["القهوة","الحرير","السكر","الكاكاو"],a:0,i:"ارتبط اسم المخا بتجارة البن اليمني، ومنها انتشر اسم موكا في لغات وأسواق عالمية."}
+];
+const $=id=>document.getElementById(id);let order=[],pos=0,score=0,right=0,wrong=0,locked=false;
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function start(){order=shuffle(cards);pos=0;score=0;right=0;wrong=0;$("home").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");render()}
+function render(){locked=false;const x=order[pos];$("count").textContent=ar(pos+1)+" / "+ar(order.length);$("score").textContent=ar(score);$("category").textContent=x.c;$("qnum").textContent="بطاقة "+ar(pos+1);$("bar").style.width=(pos/order.length*100)+"%";$("art").textContent=x.e;$("question").textContent=x.q;$("feedback").classList.add("hidden");$("next").classList.add("hidden");$("next").textContent=pos===order.length-1?"عرض النتيجة":"السؤال التالي";$("answers").innerHTML="";x.o.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=ar(i+1)+" ـ "+v;b.onclick=()=>choose(i);$("answers").appendChild(b)})}
+function choose(i){if(locked)return;locked=true;const x=order[pos],buttons=[...$("answers").children];buttons.forEach((b,n)=>{b.disabled=true;if(n===x.a)b.classList.add("correct");if(n===i&&i!==x.a)b.classList.add("wrong")});if(i===x.a){score++;right++}else{score--;wrong++}$("score").textContent=ar(score);$("feedback").className="feedback "+(i===x.a?"good":"bad");$("feedback").innerHTML="<strong>"+(i===x.a?"إجابة صحيحة! +١ نقطة":"إجابة غير صحيحة −١ نقطة")+"</strong>"+x.i;$("feedback").classList.remove("hidden");$("next").classList.remove("hidden")}
+function next(){pos++;if(pos>=order.length){$("game").classList.add("hidden");$("result").classList.remove("hidden");$("finalScore").textContent=ar(score);$("right").textContent=ar(right);$("wrong").textContent=ar(wrong);$("total").textContent=ar(order.length);return}render()}
+$("start").onclick=start;$("again").onclick=start;$("next").onclick=next;
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
