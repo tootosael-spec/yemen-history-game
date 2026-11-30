@@ -1,0 +1,13 @@
+{
+  "name": "رحلة عبر تاريخ اليمن",
+  "short_name": "تاريخ اليمن",
+  "description": "لعبة ثقافية تفاعلية للتعرّف على تاريخ اليمن",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4ead6",
+  "theme_color": "#173d35",
+  "icons": []
+}
