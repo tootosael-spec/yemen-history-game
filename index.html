@@ -8,43 +8,65 @@
 <link rel="manifest" href="manifest.json">\n<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="./icons/icon.svg">
 <title>رحلة عبر تاريخ اليمن</title>
 <style>
-:root{--ink:#18372f;--green:#245b4b;--gold:#c99b4a;--sand:#f4ead6;--paper:#fffaf0;--muted:#776f60;--red:#a94e42}\n*{box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden}body{margin:0;background:radial-gradient(circle at top,#e8d8b7 0,#f5eddf 45%,#e8ddca 100%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:0;height:100dvh}
-button{font:inherit;cursor:pointer}.shell{width:min(100%,620px);height:100dvh;margin:auto;padding:8px 12px max(6px,env(safe-area-inset-bottom));min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;min-height:34px;flex-shrink:0}.mark{width:32px;height:32px;border-radius:10px;font-size:19px}.brand{font-weight:900;letter-spacing:.2px}.mark{width:42px;height:42px;border-radius:14px;background:var(--ink);color:#f6d99f;display:grid;place-items:center;font-size:23px;box-shadow:0 5px 15px #18372f30}
-.panel{background:var(--paper);border:1px solid #d8c49e;border-radius:22px;padding:14px;box-shadow:0 12px 28px #543b1d17;position:relative;overflow:hidden}
-.panel:before{content:"";position:absolute;inset:8px;border:1px solid #e7d9bd;border-radius:19px;pointer-events:none}
-.hero{text-align:center;padding:clamp(12px,3vh,24px) 16px;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}.eyebrow{color:#98743a;font-size:12px;font-weight:800;letter-spacing:2px}.hero-art{font-size:clamp(38px,8vh,60px);margin:8px 0 3px;filter:drop-shadow(0 6px 3px #6e512333)}
-h1{font-size:clamp(22px,6vw,32px);line-height:1.25;margin:6px 0 8px;color:var(--ink)}h2{font-size:22px;margin:0 0 10px}.lead{color:var(--muted);line-height:1.6;margin:0 auto 12px;max-width:430px;font-size:14px}
-.btn{border:0;border-radius:13px;padding:11px 18px;font-weight:850;background:var(--green);color:white;width:100%;box-shadow:0 7px 0 #15392f;transition:transform .12s,box-shadow .12s}.btn:active{transform:translateY(4px);box-shadow:0 3px 0 #15392f}.btn.secondary{background:#efe3ca;color:var(--ink);box-shadow:none;border:1px solid #d8c49e;margin-top:12px}
-.meta{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:10px 0}.pill{background:#f0e5d0;border:1px solid #dfcfaf;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:750;color:#695331}
-.hidden{display:none!important}.stats{display:flex;justify-content:space-between;gap:6px;margin-bottom:6px;flex-shrink:0}.stat{background:#fffaf0d9;border:1px solid #dfcfaf;border-radius:11px;padding:5px 7px;flex:1;text-align:center;font-size:12px;color:var(--muted)}.stat b{display:block;font-size:15px;color:var(--ink)}
-.progress{height:7px;background:#dfd2ba;border-radius:9px;overflow:hidden;margin:8px 0 20px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#b18135,#e1bd70);width:0;transition:width .25s}
-.qhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;flex-shrink:0}.qnum{font-size:12px;color:var(--muted);font-weight:800}
-.artbox{height:clamp(48px,9vh,78px);border-radius:14px;background:linear-gradient(145deg,#214b40,#142f2a);display:grid;place-items:center;margin:5px 0 7px;position:relative;overflow:hidden}.artbox:before,.artbox:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #e6c98c55;transform:rotate(45deg)}.artbox:after{width:120px;height:120px}.artemoji{font-size:clamp(28px,5vh,42px);z-index:1;filter:drop-shadow(0 5px 4px #0005)}
-.question{font-size:clamp(15px,2.35vh,18px);line-height:1.45;font-weight:850;margin:4px 0 7px;flex-shrink:0}.answers{display:grid;gap:6px;flex-shrink:0}.answer{width:100%;text-align:right;background:#fff;border:1.5px solid #e2d5bd;border-radius:11px;padding:clamp(6px,1.05vh,9px) 11px;color:var(--ink);font-weight:700;line-height:1.5}.answer:active{transform:scale(.99)}.answer.correct{background:#e2f0e5;border-color:#39845a;color:#205d39}.answer.wrong{background:#f8e5df;border-color:#bd6557;color:#8e382e}.answer:disabled{cursor:default}
-.feedback{margin-top:7px;padding:8px 10px;border-radius:12px;max-height:12vh;overflow:hidden;font-size:12px;line-height:1.45;background:#f1e8d6;border:1px solid #dfcfaf;line-height:1.8}.feedback strong{display:block;margin-bottom:4px}.feedback.good strong{color:#286744}.feedback.bad strong{color:#9c4238}
-.note{font-size:11px;color:var(--muted);text-align:center;line-height:1.45;margin:7px 4px 0}.result{text-align:center}.score{font-size:60px;font-weight:950;color:#a6782f;margin:8px}.resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0}.resultgrid div{background:#f1e7d5;border-radius:14px;padding:12px 4px;font-size:12px;color:var(--muted)}.resultgrid b{display:block;font-size:22px;color:var(--ink)}
-footer{text-align:center;color:#887c68;font-size:10px;margin-top:auto;padding:6px 0 0;flex-shrink:0}#game{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}#game.hidden{display:none!important}#game .game-panel{display:flex;flex-direction:column;flex:1;min-height:0;padding:10px 12px}#game .feedback{flex-shrink:0}#game #next{flex-shrink:0;margin-top:6px!important;padding:8px 14px}body.playing .top,body.playing footer,body.playing #feedStatus{display:none!important}body.playing .shell{padding-top:max(6px,env(safe-area-inset-top))}@media(max-height:650px){#game .artbox{height:42px;margin:3px 0 5px}.question{font-size:14px;line-height:1.35;margin:3px 0 5px}.answer{padding:5px 9px;font-size:13px}.stats .stat{padding:3px 5px}.feedback{max-height:10vh;padding:6px 8px}}
-@media(min-width:560px){.shell{padding-top:28px}.panel{padding:30px}.hero{padding:42px 32px}}
+:root{--ink:#18372f;--green:#245b4b;--paper:#fffaf0;--muted:#776f60}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:linear-gradient(160deg,#eee2ca,#f8f2e8 55%,#e8ddca);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+button{font:inherit;cursor:pointer}
+.shell{width:min(100%,620px);height:100vh;height:100dvh;margin:auto;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
+.panel{background:var(--paper);border:1px solid #d8c49e;border-radius:20px;padding:16px;box-shadow:0 10px 26px #543b1d16;position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:7px;border:1px solid #e7d9bd;border-radius:15px;pointer-events:none}
+.hero{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(12px,3vh,24px) 18px;gap:clamp(7px,1.5vh,13px)}
+.hero-art{font-size:clamp(38px,7vh,58px);line-height:1;margin:0}
+h1{font-size:clamp(23px,6vw,32px);line-height:1.25;margin:0;color:var(--ink)}
+.lead{font-size:14px;line-height:1.6;color:var(--muted);margin:0 auto;max-width:420px}
+.btn{width:100%;max-width:360px;border:0;border-radius:13px;padding:12px 18px;font-weight:850;background:var(--green);color:white;box-shadow:0 5px 0 #15392f}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #15392f}
+.note{font-size:11px;color:var(--muted);text-align:center;line-height:1.45;margin:0}
+.founder-mark{font-size:11px;color:var(--muted);margin-top:2px}
+.hidden{display:none!important}
+#game{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;gap:7px}#game.hidden{display:none!important}
+.stats{display:flex;gap:6px;flex-shrink:0}
+.stat{flex:1;min-width:0;text-align:center;background:#fffaf0dc;border:1px solid #dfcfaf;border-radius:10px;padding:5px 3px;font-size:11px;color:var(--muted)}
+.stat b{display:block;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress{height:6px;flex-shrink:0;background:#dfd2ba;border-radius:9px;overflow:hidden}
+.progress span{height:100%;display:block;background:linear-gradient(90deg,#b18135,#e1bd70);width:0;transition:width .25s}
+#game .panel{display:flex;flex-direction:column;flex:1;min-height:0;padding:clamp(9px,1.8vh,14px)}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;flex-shrink:0}
+.eyebrow,.qnum{font-size:11px;color:#98743a;font-weight:800}
+.artbox{height:clamp(42px,8vh,68px);flex-shrink:0;border-radius:13px;background:linear-gradient(145deg,#214b40,#142f2a);display:grid;place-items:center;margin:4px 0 6px;position:relative;overflow:hidden}
+.artbox:before,.artbox:after{content:"";position:absolute;width:140px;height:140px;border:1px solid #e6c98c55;transform:rotate(45deg)}.artbox:after{width:100px;height:100px}
+.artemoji{font-size:clamp(28px,5vh,40px);z-index:1}
+.question{font-size:clamp(15px,2.3vh,18px);line-height:1.4;font-weight:850;margin:3px 0 8px;flex-shrink:0}
+.answers{display:grid;gap:6px;flex-shrink:0}
+.answer{width:100%;min-height:38px;text-align:right;background:#fff;border:1.5px solid #e2d5bd;border-radius:10px;padding:7px 10px;color:var(--ink);font-size:14px;font-weight:700;line-height:1.35}
+.answer.correct{background:#e2f0e5;border-color:#39845a;color:#205d39}.answer.wrong{background:#f8e5df;border-color:#bd6557;color:#8e382e}.answer:disabled{cursor:default}
+.feedback{margin-top:7px;padding:7px 9px;border-radius:10px;max-height:17vh;overflow:auto;font-size:11px;line-height:1.55;background:#f1e8d6;border:1px solid #dfcfaf;flex-shrink:0}
+.feedback strong{display:block;margin-bottom:3px}.feedback.good strong{color:#286744}.feedback.bad strong{color:#9c4238}
+#game #next{flex-shrink:0;margin-top:7px;padding:9px 14px;max-width:none}
+.result{flex:1;min-height:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.score{font-size:clamp(42px,9vh,60px);font-weight:950;color:#a6782f;margin:0}
+.resultgrid{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:6px 0}
+.resultgrid div{background:#f1e7d5;border-radius:12px;padding:10px 3px;font-size:11px;color:var(--muted)}.resultgrid b{display:block;font-size:20px;color:var(--ink)}
+footer,#feedStatus,.top{display:none!important}body.playing .shell{padding-top:max(5px,env(safe-area-inset-top))}
+@media(max-height:680px){.shell{padding-left:9px;padding-right:9px}#game{gap:5px}#game .panel{padding:8px 9px}.artbox{height:40px;margin:2px 0 4px}.question{font-size:14px;line-height:1.3;margin:2px 0 5px}.answer{min-height:34px;padding:5px 8px;font-size:13px}.answers{gap:5px}.feedback{max-height:13vh;padding:5px 7px}#game #next{padding:7px;margin-top:5px}.stats .stat{padding:3px}}
+@media(max-height:560px){.hero{gap:6px;padding:8px}.hero-art{font-size:34px}.lead{font-size:12px}.founder-mark{display:none}.artbox{height:32px}.question{font-size:13px}.answer{min-height:30px;font-size:12px;padding:4px 7px}}
+@media(min-width:560px){.shell{padding-top:20px;padding-bottom:20px}.hero{padding:30px}}
 </style>
 </head>
 <body>
 <main class="shell">
-<header class="top"><div class="brand">موسوعة تفاعلية مصغّرة</div><div class="mark">𐩣</div></header>
+
 <section id="home" class="panel hero">
-<div class="eyebrow">حكاية حضارة عبر الزمن</div><div class="hero-art">🏛️</div>
+<div class="hero-art">🏛️</div>
 <h1>رحلة عبر تاريخ اليمن</h1>
-<p class="lead">اختبر معلوماتك واكتشف محطات من تاريخ اليمن، من الممالك القديمة وسدودها ونقوشها إلى العصور الإسلامية والتاريخ الحديث.</p>
-<div class="meta"><span class="pill">أسئلة ثقافية</span><span class="pill">٤ اختيارات</span><span class="pill">تحدّي بالنقاط</span></div>
-<p class="lead" style="font-size:14px">معرفة التاريخ تساعدنا على فهم هويتنا، والاعتزاز بإرثنا الحضاري، وتقدير إسهام اليمن في التاريخ الإنساني.</p>
+<p class="lead">١٠٠ بطاقة من تاريخ اليمن. اختر الإجابة واكتشف المعلومة.</p>
 <button class="btn" id="start">ابدأ الرحلة</button>
-<p class="note">الإجابة الصحيحة +١ نقطة · الإجابة الخاطئة −١ نقطة</p>
-<div class="founder-mark" style="margin-top:12px;padding:9px 12px;border-top:1px solid #dfcfaf;color:#776f60;font-size:12px;line-height:1.7"><strong style="display:block;color:#245b4b;font-size:13px">تأسيس وتطوير: علي النهدي</strong>مؤسس مشروع «رحلة عبر تاريخ اليمن»</div>
+<p class="note">الصحيح +١ نقطة · الخطأ −١ نقطة</p><div class="founder-mark">تأسيس وتطوير: علي النهدي</div>
 </section>
 <section id="game" class="hidden">
 <div class="stats"><div class="stat">السؤال<b id="count">١ / ٢٠</b></div><div class="stat">النقاط<b id="score">٠</b></div><div class="stat">التصنيف<b id="category">التاريخ القديم</b></div></div>
 <div class="progress"><span id="bar"></span></div>
-<div class="panel">
+<div class="panel game-panel">
 <div class="qhead"><span class="eyebrow">محطة تاريخية</span><span class="qnum" id="qnum">بطاقة ١</span></div>
 <div class="artbox"><div class="artemoji" id="art">🏺</div></div>
 <div class="question" id="question"></div>
@@ -60,7 +82,7 @@ footer{text-align:center;color:#887c68;font-size:10px;margin-top:auto;padding:6p
 <p class="lead">كل سؤال فرصة جديدة للتعرّف على تاريخ اليمن الغني.</p>
 <button class="btn" id="again">أعد الرحلة</button>
 </section>
-<footer>رحلة عبر تاريخ اليمن · تأسيس وتطوير: علي النهدي</footer>
+<footer></footer>
 </main>
 <script>
 let cards = [
